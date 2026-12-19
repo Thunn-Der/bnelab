@@ -1,6 +1,6 @@
 {
   "workflow": {
-    "unique_name": "definition_workflow_030RBV62dsBx5Kb95sAGiSkp6JtC5l3iMLt",
+    "unique_name": "definition_workflow_030RLWDHITL4E31hNgtjkH8D1n3xLOjAOqM",
     "name": "linux-uname-test",
     "title": "linux-uname-test",
     "type": "generic.workflow",
@@ -29,14 +29,14 @@
     "object_type": "definition_workflow",
     "actions": [
       {
-        "unique_name": "definition_activity_030RGJvhCQEZiG7pyhzQO0o6YgRJsmBjJzN",
+        "unique_name": "definition_activity_030RLWDLL8T5G5fhQfQjLVe7jWQg387UkBq",
         "name": "Execute Linux/Unix SSH Command",
         "title": "Execute Linux/Unix SSH Command",
         "type": "terminal.ssh_command",
         "base_type": "activity",
         "properties": {
           "action_timeout": 900,
-          "command": "uname -a",
+          "command": "echo \"$(date '+%Y-%m-%d %H:%M:%S') $(hostname) $(uname -a)\" >> /var/log/automation.log && tail -n 1 /var/log/automation.log",
           "command_timeout": 600,
           "continue_on_failure": true,
           "description": "Test run: uname -a on every target in all-linux-vms",
@@ -53,12 +53,12 @@
       }
     ],
     "categories": [
-      "category_030RnM1IDSo97nwEv88Mk11ThxLywUqWvKf"
+      "category_030RJD7BJAB5F4G0EUFXeWNSoxWoCQmZCHN"
     ]
   },
   "categories": {
-    "category_030RnM1IDSo97nwEv88Mk11ThxLywUqWvKf": {
-      "unique_name": "category_030RnM1IDSo97nwEv88Mk11ThxLywUqWvKf",
+    "category_030RJD7BJAB5F4G0EUFXeWNSoxWoCQmZCHN": {
+      "unique_name": "category_030RJD7BJAB5F4G0EUFXeWNSoxWoCQmZCHN",
       "name": "linux",
       "title": "linux",
       "type": "basic.category",

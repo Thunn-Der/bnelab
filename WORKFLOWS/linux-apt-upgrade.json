@@ -1,0 +1,89 @@
+{
+  "workflow": {
+    "unique_name": "definition_workflow_030RLJU3IQJU53U0LuYbRfe2KoArj051U0c",
+    "name": "linux-apt-upgrade",
+    "title": "linux-apt-upgrade",
+    "type": "generic.workflow",
+    "base_type": "workflow",
+    "variables": null,
+    "properties": {
+      "atomic": {
+        "is_atomic": false
+      },
+      "delete_workflow_instance": false,
+      "display_name": "linux-apt-upgrade",
+      "runtime_user": {
+        "target_default": true
+      },
+      "target": {
+        "execute_on_target_group": true,
+        "target_group": {
+          "target_group_id": "target_group_030RCN895FMGZ4PeEOWH7MliNLGYN0SVPL0",
+          "run_on_all_targets": true,
+          "selected_target_types": [
+            "terminal.unix_linux_endpoint"
+          ]
+        }
+      }
+    },
+    "object_type": "definition_workflow",
+    "actions": [
+      {
+        "unique_name": "definition_activity_030RLJUEGX6HW4UX6ASsZND57q4X608HHkf",
+        "name": "Execute Linux/Unix SSH Script",
+        "title": "Execute Linux/Unix SSH Script",
+        "type": "terminal.ssh_script",
+        "base_type": "activity",
+        "properties": {
+          "action_timeout": 900,
+          "continue_on_failure": true,
+          "description": "Run apt-get update and upgrade on every target in all-linux-vms",
+          "display_name": "Execute Linux/Unix SSH Script",
+          "multiple_arguments": false,
+          "runtime_user": {
+            "override_target_runtime_user": false,
+            "target_default": true
+          },
+          "script": "DEBIAN_FRONTEND=noninteractive apt-get update && DEBIAN_FRONTEND=noninteractive apt-get upgrade -y",
+          "skip_execution": false,
+          "target": {
+            "override_workflow_target": false
+          }
+        },
+        "object_type": "definition_activity"
+      }
+    ],
+    "categories": [
+      "category_030RJD7BJAB5F4G0EUFXeWNSoxWoCQmZCHN"
+    ]
+  },
+  "categories": {
+    "category_030RJD7BJAB5F4G0EUFXeWNSoxWoCQmZCHN": {
+      "unique_name": "category_030RJD7BJAB5F4G0EUFXeWNSoxWoCQmZCHN",
+      "name": "linux",
+      "title": "linux",
+      "type": "basic.category",
+      "base_type": "category",
+      "category_type": "custom",
+      "object_type": "category"
+    }
+  },
+  "target_groups": {
+    "target_group_030RCN895FMGZ4PeEOWH7MliNLGYN0SVPL0": {
+      "unique_name": "target_group_030RCN895FMGZ4PeEOWH7MliNLGYN0SVPL0",
+      "name": "all-linux-vms",
+      "title": "all-linux-vms",
+      "type": "generic.target_group",
+      "base_type": "target_group",
+      "version": "1.0.0",
+      "targets": [
+        {
+          "data_target_type": "terminal.unix_linux_endpoint",
+          "view_target_type": "terminal.unix_linux_endpoint",
+          "include_all_targets": true
+        }
+      ],
+      "object_type": "target_group"
+    }
+  }
+}

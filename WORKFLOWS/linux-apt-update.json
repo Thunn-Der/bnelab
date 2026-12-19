@@ -1,6 +1,6 @@
 {
   "workflow": {
-    "unique_name": "definition_workflow_030RPw1v6uhgc41KOZ2eTQ2nRzpPwPRZJZ3",
+    "unique_name": "definition_workflow_030RLCBLQ1H4A1XW2N6IdFbo4Gg2ntekg0w",
     "name": "linux-apt-update",
     "title": "linux-apt-update",
     "type": "generic.workflow",
@@ -29,7 +29,7 @@
     "object_type": "definition_workflow",
     "actions": [
       {
-        "unique_name": "definition_activity_030RuWdJ5BoZB7OMpiShzRHU3EMNgzrSsve",
+        "unique_name": "definition_activity_030RLCBP10BGQ7RzvZ6nLeN708bzwxhIeOV",
         "name": "Execute Linux/Unix SSH Command",
         "title": "Execute Linux/Unix SSH Command",
         "type": "terminal.ssh_command",
@@ -53,12 +53,12 @@
       }
     ],
     "categories": [
-      "category_030RvCiyK5DF0ONqRBapjrvL9uoy6g4DeEJ"
+      "category_030RJD7BJAB5F4G0EUFXeWNSoxWoCQmZCHN"
     ]
   },
   "categories": {
-    "category_030RvCiyK5DF0ONqRBapjrvL9uoy6g4DeEJ": {
-      "unique_name": "category_030RvCiyK5DF0ONqRBapjrvL9uoy6g4DeEJ",
+    "category_030RJD7BJAB5F4G0EUFXeWNSoxWoCQmZCHN": {
+      "unique_name": "category_030RJD7BJAB5F4G0EUFXeWNSoxWoCQmZCHN",
       "name": "linux",
       "title": "linux",
       "type": "basic.category",
