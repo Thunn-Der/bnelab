@@ -1,0 +1,88 @@
+{
+  "workflow": {
+    "unique_name": "definition_workflow_030RBV62dsBx5Kb95sAGiSkp6JtC5l3iMLt",
+    "name": "linux-uname-test",
+    "title": "linux-uname-test",
+    "type": "generic.workflow",
+    "base_type": "workflow",
+    "variables": null,
+    "properties": {
+      "atomic": {
+        "is_atomic": false
+      },
+      "delete_workflow_instance": false,
+      "display_name": "linux-uname-test",
+      "runtime_user": {
+        "target_default": true
+      },
+      "target": {
+        "execute_on_target_group": true,
+        "target_group": {
+          "target_group_id": "target_group_030RCN895FMGZ4PeEOWH7MliNLGYN0SVPL0",
+          "run_on_all_targets": true,
+          "selected_target_types": [
+            "terminal.unix_linux_endpoint"
+          ]
+        }
+      }
+    },
+    "object_type": "definition_workflow",
+    "actions": [
+      {
+        "unique_name": "definition_activity_030RGJvhCQEZiG7pyhzQO0o6YgRJsmBjJzN",
+        "name": "Execute Linux/Unix SSH Command",
+        "title": "Execute Linux/Unix SSH Command",
+        "type": "terminal.ssh_command",
+        "base_type": "activity",
+        "properties": {
+          "action_timeout": 900,
+          "command": "uname -a",
+          "command_timeout": 600,
+          "continue_on_failure": true,
+          "description": "Test run: uname -a on every target in all-linux-vms",
+          "display_name": "Execute Linux/Unix SSH Command",
+          "runtime_user": {
+            "override_target_runtime_user": false
+          },
+          "skip_execution": false,
+          "target": {
+            "override_workflow_target": false
+          }
+        },
+        "object_type": "definition_activity"
+      }
+    ],
+    "categories": [
+      "category_030RnM1IDSo97nwEv88Mk11ThxLywUqWvKf"
+    ]
+  },
+  "categories": {
+    "category_030RnM1IDSo97nwEv88Mk11ThxLywUqWvKf": {
+      "unique_name": "category_030RnM1IDSo97nwEv88Mk11ThxLywUqWvKf",
+      "name": "linux",
+      "title": "linux",
+      "type": "basic.category",
+      "base_type": "category",
+      "category_type": "custom",
+      "object_type": "category"
+    }
+  },
+  "target_groups": {
+    "target_group_030RCN895FMGZ4PeEOWH7MliNLGYN0SVPL0": {
+      "unique_name": "target_group_030RCN895FMGZ4PeEOWH7MliNLGYN0SVPL0",
+      "name": "all-linux-vms",
+      "title": "all-linux-vms",
+      "type": "generic.target_group",
+      "base_type": "target_group",
+      "version": "1.0.0",
+      "targets": [
+        {
+          "data_target_type": "terminal.unix_linux_endpoint",
+          "view_target_type": "terminal.unix_linux_endpoint",
+          "include_all_targets": true
+        }
+      ],
+      "object_type": "target_group"
+    }
+  }
+}
